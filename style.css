@@ -1,0 +1,93 @@
+ body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%);
+            overflow: hidden;
+            height: 100vh;
+            /* Sutil patrón de fondo para dar textura */
+            background-image: radial-gradient(#ffffff33 1px, transparent 1px);
+            background-size: 15px 15px;
+        }
+        h1, h2, h3 {
+            font-family: 'Fredoka One', cursive;
+        }
+        .screen {
+            display: none;
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            overflow-y: auto;
+        }
+        .screen.active {
+            display: flex;
+        }
+        .letter-btn {
+            transition: all 0.2s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            box-shadow: 0 6px 0 #15803d; /* green-700 */
+        }
+        .letter-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 0 #15803d;
+        }
+        .letter-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #15803d;
+        }
+        .letter-btn.disabled {
+            filter: grayscale(80%);
+            cursor: not-allowed;
+            opacity: 0.7;
+            box-shadow: 0 6px 0 #9ca3af; /* gray-400 */
+            transform: translateY(0);
+        }
+        .lesson-card {
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+            border: 4px solid white;
+        }
+        .lesson-card:hover {
+            transform: translateY(-10px) rotate(3deg);
+            box-shadow: 0 15px 25px rgba(0,0,0,0.15);
+        }
+        .game-object, .letter-choice {
+            cursor: pointer;
+            transition: transform 0.2s ease-in-out;
+        }
+        .game-object:hover, .letter-choice:hover {
+            transform: scale(1.1);
+        }
+        .syllable {
+            cursor: grab;
+            user-select: none;
+            box-shadow: 0 4px 0 #d97706; /* amber-600 */
+        }
+        .syllable:active {
+            cursor: grabbing;
+            transform: scale(0.95);
+            box-shadow: 0 2px 0 #d97706;
+        }
+        .drop-zone.over {
+            background-color: #a7f3d0; /* emerald-200 */
+            transform: scale(1.05);
+        }
+        #word-search-grid .cell.found {
+            animation: pop 0.3s ease-out;
+        }
+        #word-list li.found {
+            text-decoration: line-through;
+            color: #10b981; /* emerald-500 */
+            font-weight: 900;
+        }
+        /* Animaciones */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes pop {
+            0% { transform: scale(0.8); }
+            80% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        .fade-in { animation: fadeIn 0.6s ease-out forwards; }
+        .pop { animation: pop 0.4s ease-out; }
